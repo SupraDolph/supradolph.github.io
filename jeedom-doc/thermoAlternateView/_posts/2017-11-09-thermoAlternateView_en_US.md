@@ -27,6 +27,14 @@ The mode selector uses icons that are associated with the thermostat mode label.
 
 ## Display
 
+### Halo
+
+New widgets use Halo by default. To try it on an existing widget, select **Halo** under **Template** and save. You can switch back to your previous design at any time.
+
+![Halo — PC](/jeedom-doc/{{ page.title }}/images/Halo-PC.png)
+
+![Halo — mobile](/jeedom-doc/{{ page.title }}/images/Halo-mobile.png){: width="382" }
+
 ### Dark
 
 ![](/jeedom-doc/{{ page.title }}/images/thermoAlternateViewDark.png)
@@ -92,6 +100,15 @@ From the management menu, add a widget. ![](/jeedom-doc/{{ page.title }}/images/
 2.  The refresh of the next setpoint does not always work
 
 ## Changelog
+
+[V5.0 — Halo](https://github.com/SupraDolph/thermoalternateview/releases/tag/5.0) — 2026-12-26
+
+*   Halo is the default for new widgets. Existing widgets keep their design.
+*   Tap the dial, drag the handle or use + and − to change the setpoint in 0.5 °C steps.
+*   The dial shows heating status, room temperature and the gap to the setpoint to the nearest tenth of a degree.
+*   The widget adapts to its size on desktop and mobile. Controls move to the right in landscape. Small tiles use a compact layout.
+*   Modes, outdoor temperature, humidity and power depend on your settings and available commands. To show the next setpoint, enable the linked calendar and the corresponding widget option.
+
 V4.1 - 23/03s/2023
 
 *   Heating mode doesn't appearing on page loading

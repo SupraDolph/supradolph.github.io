@@ -27,6 +27,14 @@ Le sélecteur de modes utilise des icônes qui sont associés au nom du mode du 
 
 ## Rendu visuel
 
+### Halo
+
+Halo est le visuel par défaut des nouveaux widgets. Pour l’essayer sur un widget existant, choisissez **Halo** dans **Template** et sauvegardez. Vous pouvez revenir à votre ancien visuel à tout moment.
+
+![Halo — PC](/jeedom-doc/{{ page.title }}/images/Halo-PC.png)
+
+![Halo — mobile](/jeedom-doc/{{ page.title }}/images/Halo-mobile.png){: width="382" }
+
 ### Dark
 
 ![](/jeedom-doc/{{ page.title }}/images/thermoAlternateViewDark.png)
@@ -93,6 +101,15 @@ Depuis le menu de gestion, ajoutez un widget. ![](/jeedom-doc/{{ page.title }}/i
 3.  La mise à jour ne fonctionne pas. Si vous êtes sous Jeedom V3 la dernière version supportée est la V2.4 
 
 ## Changelog
+
+[V5.0 — Halo](https://github.com/SupraDolph/thermoalternateview/releases/tag/5.0) — 26/12/2026
+
+*   Halo devient le visuel par défaut des nouveaux widgets. Les widgets existants conservent leur visuel.
+*   Réglez la consigne par pas de 0,5 °C en touchant le cercle, en déplaçant la poignée ou avec les boutons + et −.
+*   Le cadran indique l’état de chauffe, la température ambiante et l’écart à la consigne au dixième de degré.
+*   La tuile s’adapte à sa taille sur PC et mobile. En paysage, les commandes passent à droite du cercle. Un format compact est prévu pour les petites tuiles.
+*   Les modes, la température extérieure, l’humidité et la puissance dépendent des commandes disponibles et des options choisies. Pour afficher la prochaine consigne, activez l’agenda lié au thermostat et cochez l’option correspondante.
+
 V4.1 - 23/03/2023
 
 *   L'icon de chauffe n'apparaissait pas lors du chargement de la page
