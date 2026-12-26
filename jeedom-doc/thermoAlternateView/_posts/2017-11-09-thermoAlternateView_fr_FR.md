@@ -102,6 +102,10 @@ Depuis le menu de gestion, ajoutez un widget. ![](/jeedom-doc/{{ page.title }}/i
 
 ## Changelog
 
+[V5.0.1 — Halo](https://github.com/SupraDolph/thermoalternateview/releases/tag/5.0.1) — 26/12/2026
+
+Correction d’un problème qui pouvait rendre la tuile Halo invisible dans les Designs Jeedom, notamment après un changement de visuel. Après la mise à jour, rechargez la page du Design. Vous pouvez conserver vos équipements et leurs réglages.
+
 [V5.0 — Halo](https://github.com/SupraDolph/thermoalternateview/releases/tag/5.0) — 26/12/2026
 
 *   Halo devient le visuel par défaut des nouveaux widgets. Les widgets existants conservent leur visuel.

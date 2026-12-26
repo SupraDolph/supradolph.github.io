@@ -101,6 +101,10 @@ From the management menu, add a widget. ![](/jeedom-doc/{{ page.title }}/images/
 
 ## Changelog
 
+[V5.0.1 — Halo](https://github.com/SupraDolph/thermoalternateview/releases/tag/5.0.1) — 2026-12-26
+
+Fixed an issue that could hide the Halo widget in Jeedom Designs, especially after switching templates. Reload the Design page after updating. You can keep your existing widgets and settings.
+
 [V5.0 — Halo](https://github.com/SupraDolph/thermoalternateview/releases/tag/5.0) — 2026-12-26
 
 *   Halo is the default for new widgets. Existing widgets keep their design.
