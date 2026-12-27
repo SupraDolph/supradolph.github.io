@@ -83,6 +83,8 @@ Depuis le menu de gestion, ajoutez un widget. ![](/jeedom-doc/{{ page.title }}/i
 *   **Température extérieure visible** : Permet d'afficher la température extérieure (configurée dans le thermostat)
 *   **Hygrométrie visible** : Permet d'afficher l'hygrométrie
 *   **Commande d'hygrométrie** : Consigne d'hygrométrie affichée sur le thermostat
+*   **Sonde CO₂ (ppm)** permet de sélectionner une commande numérique. Videz le champ pour masquer la mesure.
+*   **Afficher la température ambiante en premier** est disponible sur Simple Light et Simple Dark. Un clic sur le cercle affiche l’autre valeur pendant cinq secondes.
 *   **Puissance visible** : Permet d'afficher la puissance (configurée dans le thermostat)
 *   **Masquer les modes** : Permet de ne pas afficher le sélecteur de modes
 *   **Afficher la prochaine consigne (agenda)** : Affiche l'heure de la prochaine consigne de chauffage (expérimental). Cette fonctionnalité nécessite le plugin agenda.
@@ -101,6 +103,15 @@ Depuis le menu de gestion, ajoutez un widget. ![](/jeedom-doc/{{ page.title }}/i
 3.  La mise à jour ne fonctionne pas. Si vous êtes sous Jeedom V3 la dernière version supportée est la V2.4 
 
 ## Changelog
+
+[V5.1 — CO₂, température ambiante et modes sur mobile](https://github.com/SupraDolph/thermoalternateview/releases/tag/5.1) — 27/12/2026
+
+- **CO₂** — Les six visuels peuvent afficher une mesure de CO₂. Dans **Options → Sonde CO₂ (ppm)**, sélectionnez une commande numérique en ppm. Laissez le champ vide pour masquer la mesure.
+- **Simple Light et Simple Dark** — Cochez **Afficher la température ambiante en premier** pour inverser l’affichage par défaut. Un clic sur le cercle affiche l’autre valeur pendant cinq secondes. Le cercle de chauffe retrouve sa couleur lorsque les couleurs par défaut sont utilisées.
+- **Mobile** — Les modes défilent dans la tuile lorsque la place manque. Les titres longs sont tronqués. Sur Lightatmo et Darkatmo, les températures à deux décimales tiennent dans le cadran.
+- **Dashboard** — Recherchez « Thermo », « thermoAlternateView » ou un tag de l’équipement pour retrouver les six visuels. La recherche par nom fonctionne aussi sur Halo.
+
+Les réglages existants sont conservés. Sur PC, les problèmes d’affichage connus des petites tuiles Dark, Lightatmo et Darkatmo restent présents.
 
 [V5.0.1 — Halo](https://github.com/SupraDolph/thermoalternateview/releases/tag/5.0.1) — 26/12/2026
 

@@ -83,6 +83,8 @@ From the management menu, add a widget. ![](/jeedom-doc/{{ page.title }}/images/
 *   **Display external temperature** : Allows you to display the outdoor temperature (configured in the thermostat)
 *   **Display humidity** : Allows you to display the humidity level
 *   **Humidity command** : Humidity command to display on the widget
+*   **CO₂ sensor (ppm)** lets you select a numeric command. Clear the field to hide the reading.
+*   **Show room temperature first** is available on Simple Light and Simple Dark. Tap the circle to see the other reading for five seconds.
 *   **Display power** : Allows you to display the power level (configured in the thermostat)
 *   **Hide modes** : Allows you not to display the mode selector switch
 *   **Display the next heating setpoint (calendar)** : Displays the time of the next (experimental) heating setpoint. This feature requires the agenda plugin.
@@ -100,6 +102,15 @@ From the management menu, add a widget. ![](/jeedom-doc/{{ page.title }}/images/
 2.  The refresh of the next setpoint does not always work
 
 ## Changelog
+
+[V5.1 — CO₂, room temperature and mobile modes](https://github.com/SupraDolph/thermoalternateview/releases/tag/5.1) — 2026-12-27
+
+- **CO₂** — All six layouts can display CO₂ readings. Under **Options → CO₂ sensor (ppm)**, select a numeric command in ppm. Leave the field empty to hide the reading.
+- **Simple Light and Simple Dark** — Enable **Show room temperature first** to change the default reading. Tap the circle to see the other value for five seconds. The heating ring now uses a visible colour with the default settings.
+- **Mobile** — Scroll through modes within the widget when space is limited. Long titles are truncated. Two-decimal temperatures fit inside the Lightatmo and Darkatmo displays.
+- **Dashboard** — Search for “Thermo”, “thermoAlternateView” or an equipment tag to find any layout. Searching by equipment name now also works on Halo.
+
+Existing settings are preserved. Known layout issues on small Dark, Lightatmo and Darkatmo desktop widgets remain.
 
 [V5.0.1 — Halo](https://github.com/SupraDolph/thermoalternateview/releases/tag/5.0.1) — 2026-12-26
 
