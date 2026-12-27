@@ -104,6 +104,13 @@ Depuis le menu de gestion, ajoutez un widget. ![](/jeedom-doc/{{ page.title }}/i
 
 ## Changelog
 
+[V5.1.1 — Agenda et arrondis sur les visuels Simple](https://github.com/SupraDolph/thermoalternateview/releases/tag/5.1.1) — 27/12/2026
+
+- **Agenda** — La ligne « Prochaine consigne » affiche l’heure et, si l’option est activée, le nom de l’événement sans le code HTML de son icône.
+- **Simple Light et Simple Dark** — Sur PC et mobile, la consigne et la température ambiante sont arrondies au dixième dans le cercle. Les boutons + et − utilisent la valeur exacte. Par exemple, une consigne de 19,75 °C s’affiche à 19,8 °C et un appui sur + envoie 20,75 °C.
+
+Vos réglages sont conservés. Sur les petites tuiles PC des visuels historiques, les noms d’événements longs peuvent encore être tronqués.
+
 [V5.1 — CO₂, température ambiante et modes sur mobile](https://github.com/SupraDolph/thermoalternateview/releases/tag/5.1) — 27/12/2026
 
 - **CO₂** — Les six visuels peuvent afficher une mesure de CO₂. Dans **Options → Sonde CO₂ (ppm)**, sélectionnez une commande numérique en ppm. Laissez le champ vide pour masquer la mesure.

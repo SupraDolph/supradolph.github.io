@@ -103,6 +103,13 @@ From the management menu, add a widget. ![](/jeedom-doc/{{ page.title }}/images/
 
 ## Changelog
 
+[V5.1.1 — Calendar and rounding in Simple layouts](https://github.com/SupraDolph/thermoalternateview/releases/tag/5.1.1) — 2026-12-27
+
+- **Calendar** — The next setpoint shows the time and, when enabled, the event name without the icon’s HTML markup.
+- **Simple Light and Simple Dark** — On desktop and mobile, the dial rounds room temperature and setpoint to one decimal place. The + and − buttons use the exact setpoint. For example, 19.75 °C appears as 19.8 °C and tapping + sends 20.75 °C.
+
+Existing settings are preserved. Long event names may still be clipped on small desktop widgets using the older layouts.
+
 [V5.1 — CO₂, room temperature and mobile modes](https://github.com/SupraDolph/thermoalternateview/releases/tag/5.1) — 2026-12-27
 
 - **CO₂** — All six layouts can display CO₂ readings. Under **Options → CO₂ sensor (ppm)**, select a numeric command in ppm. Leave the field empty to hide the reading.
