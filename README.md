@@ -4,7 +4,7 @@ Le site conserve les gabarits et styles adaptés de Chirpy sous licence MIT. Il 
 
 ## Prévisualisation
 
-La branche `preview/refonte-technique` construit un artefact statique GitHub Actions. Le workflow a uniquement accès en lecture au dépôt et ne publie aucune page. Les balises d’indexation et le service worker sont désactivés dans cette prévisualisation.
+La branche `preview/refonte-technique` construit un artefact statique GitHub Actions. Aucun déploiement n’est déclenché. La prévisualisation est configurée avec `noindex` et sans service worker.
 
 Pour compiler avec la version de Ruby indiquée dans `.ruby-version` :
 
@@ -19,4 +19,6 @@ Ouvrir <http://127.0.0.1:4197/>. Avec l’artefact GitHub téléchargé, servir 
 
 ## Publication
 
-GitHub Pages utilise le workflow `Publier sur GitHub Pages` à chaque mise à jour de la branche `gh-pages`. Le workflow installe les versions verrouillées dans `Gemfile.lock`, vérifie les avis de sécurité et contrôle les pages générées avant de déployer le résultat de Jekyll 4. La branche de prévisualisation conserve son propre workflow sans déploiement.
+La branche `gh-pages` contient les sources du site. Ses mises à jour déclenchent un contrôle de la compilation Jekyll, des dépendances et des URL historiques.
+
+Lorsque ce contrôle réussit, le workflow de la branche `master`, seule branche autorisée pour l’environnement `github-pages`, compile et déploie le commit vérifié.
