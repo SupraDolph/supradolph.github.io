@@ -9,12 +9,21 @@ redirect_from:
 
 ---
 
-Les plugins que je propose à la communauté sont issus de besoins personnels. Toutefois, j'ai pris le parti de vous les proposer et je passe énormément de temps à prendre en compte vos remarques pour y ajouter des fonctionnalités (que je n'utilise pas forcément), faire en sorte que cela fonctionne sur votre environnement ou encore à simplement vous assurer un support sur le forum.
-Naturellement tout cela est fait avec plaisir et sans obligation afin d'éviter aux plus débrouillards d'entre nous de réinventer la roue mais surtout à ceux qui n'ont pas les compétences de développement requises d'étendre les fonctionnalités de leur domotique personnelle.
+<section class="donation-card" aria-labelledby="donation-heading">
+  <div class="donation-mark">
+    <!-- Logo officiel du kit créateur Ko-fi : https://more.ko-fi.com/brand-assets -->
+    <img src="{{ '/assets/img/kofi-logo.avif' | relative_url }}" alt="Ko-fi" width="110" height="30">
+  </div>
+  <div class="donation-copy">
+    <h2 id="donation-heading">Un café pour faire vivre les plugins Jeedom</h2>
+    <p>Un de mes plugins vous simplifie la vie ? En m’offrant un café, vous m’aidez à consacrer du temps aux mises à jour, à la documentation et à l’aide sur le forum.</p>
+    <a class="donation-link" href="https://ko-fi.com/supradolph">M’offrir un café sur Ko-fi <span aria-hidden="true">↗</span></a>
+    <p class="donation-note">Les plugins restent gratuits. Merci pour votre soutien !</p>
+  </div>
+</section>
 
-Dans cet esprit mes plugins sont entièrement `gratuits` et le resteront. Si vous souhaitez soutenir le développement de ces plugins, vous pouvez me faire un don sur Ko-fi.
+## À propos des plugins
 
-Merci à vous et amusez-vous bien en rendant votre maison intelligente !
+Je développe ces plugins pour mes propres besoins et je les partage avec la communauté Jeedom. Vos retours sur le forum m’aident à améliorer leur compatibilité et à ajouter des fonctionnalités utiles à d’autres installations que la mienne.
 
-<a class="btn btn-primary mb-3" href="https://ko-fi.com/supradolph">Faire un don sur Ko-fi</a>
 > **Note** : SupraDolph est un développeur de plugins Jeedom non officiels.

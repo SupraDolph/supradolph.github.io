@@ -24,6 +24,7 @@ const include = [
   '{{ "/assets/js/site.js" | relative_url }}',
   '{{ "/assets/js/data/search.json" | relative_url }}',
   '{{ "/assets/img/supradolph-avatar.webp" | relative_url }}',
+  '{{ "/assets/img/kofi-logo.avif" | relative_url }}',
   '{{ "/assets/img/favicons/supradolph.svg" | relative_url }}',
   '{{ "/assets/img/favicons/supradolph-32.png" | relative_url }}',
   '{{ "/assets/img/favicons/supradolph-180.png" | relative_url }}',
