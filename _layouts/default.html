@@ -6,11 +6,7 @@ layout: compress
 
 <!DOCTYPE html>
 
-{% if site.lang %}
-  {% assign lang = site.lang | split: "_" | first %}
-{% else %}
-  {% assign lang = 'en' %}
-{% endif %}
+{% assign lang = page.lang | default: site.default-lang | split: '_' | first %}
 
 {% capture prefer_mode %}
   {% if site.theme_mode != "dual" %}

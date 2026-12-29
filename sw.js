@@ -9,55 +9,44 @@ layout: compress
 
 self.importScripts('{{ "/assets/js/data/cache-list.js" | relative_url }}');
 
-var cacheName = 'chirpy-{{ "now" | date: "%Y%m%d.%H%M" }}';
+const cacheName = 'chirpy-{{ "now" | date: "%Y%m%d.%H%M" }}';
 
+self.addEventListener('install', (event) => {
+  event.waitUntil(caches.open(cacheName).then((cache) => cache.addAll(include)).then(() => self.skipWaiting()));
+});
 
-function isExcluded(url) {
-  for (const rule of exclude) {
-    if (url.indexOf(rule) != -1) {
-      return true;
-    }
+self.addEventListener('activate', (event) => {
+  event.waitUntil(caches.keys().then((keys) => Promise.all(
+    keys.filter((key) => key.startsWith('chirpy-') && key !== cacheName).map((key) => caches.delete(key))
+  )).then(() => self.clients.claim()));
+});
+
+async function fetchAndCache(request, cache) {
+  const response = await fetch(request);
+  if (response.ok && response.type === 'basic' && response.status !== 206) {
+    await cache.put(request, response.clone()).catch(() => {});
   }
-  return false;
+  return response;
 }
 
+self.addEventListener('fetch', (event) => {
+  const request = event.request;
+  if (request.method !== 'GET' || new URL(request.url).origin !== self.location.origin ||
+      request.headers.has('Range')) {
+    return;
+  }
 
-self.addEventListener('install', (e) => {
-  self.skipWaiting();
-  e.waitUntil(
-    caches.open(cacheName).then((cache) => {
-      return cache.addAll(include);
-    })
-  );
-});
+  event.respondWith(caches.open(cacheName).then(async (cache) => {
+    if (request.mode === 'navigate') {
+      try {
+        return await fetchAndCache(request, cache);
+      } catch (error) {
+        const cached = await cache.match(request);
+        if (cached) return cached;
+        throw error;
+      }
+    }
 
-
-self.addEventListener('fetch', (e) => {
-  e.respondWith(
-    caches.match(e.request).then((r) => {
-      /* console.log('[Service Worker] Fetching resource: ' + e.request.url); */
-      return r || fetch(e.request).then((response) => {
-        return caches.open(cacheName).then((cache) => {
-          if (!isExcluded(e.request.url)) {
-            /* console.log('[Service Worker] Caching new resource: ' + e.request.url); */
-            cache.put(e.request, response.clone());
-          }
-          return response;
-        });
-      });
-    })
-  );
-});
-
-
-self.addEventListener('activate', (e) => {
-  e.waitUntil(
-    caches.keys().then((keyList) => {
-          return Promise.all(keyList.map((key) => {
-        if(key !== cacheName) {
-          return caches.delete(key);
-        }
-      }));
-    })
-  );
+    return (await cache.match(request)) || fetchAndCache(request, cache);
+  }));
 });

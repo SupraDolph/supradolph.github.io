@@ -11,18 +11,9 @@ redirect_from:
 Les plugins que je propose à la communauté sont issus de besoins personnels. Toutefois, j'ai pris le parti de vous les proposer et je passe énormément de temps à prendre en compte vos remarques pour y ajouter des fonctionnalités (que je n'utilise pas forcément), faire en sorte que cela fonctionne sur votre environnement ou encore à simplement vous assurer un support sur le forum.
 Naturellement tout cela est fait avec plaisir et sans obligation afin d'éviter aux plus débrouillards d'entre nous de réinventer la roue mais surtout à ceux qui n'ont pas les compétences de développement requises d'étendre les fonctionnalités de leur domotique personnelle.
 
-Dans cet esprit mes plugins sont entièrement `gratuits` et le resterons. Toutefois, si vous souhaitez me soutenir, vous pouvez me faire un don via le bouton ci-dessous.
+Dans cet esprit mes plugins sont entièrement `gratuits` et le resteront. Si vous souhaitez soutenir le développement de ces plugins, vous pouvez me faire un don sur Ko-fi.
 
 Merci à vous et amusez-vous bien en rendant votre maison intelligente !
 
-<form action="https://www.paypal.com/donate" method="post" target="_top">
-<input type="hidden" name="cmd" value="_donations" />
-<input type="hidden" name="business" value="FEBJUNVYB2K9J" />
-<input type="hidden" name="currency_code" value="EUR" />
-<input type="image" src="https://www.paypalobjects.com/fr_FR/FR/i/btn/btn_donateCC_LG.gif" border="0" name="submit" title="PayPal - The safer, easier way to pay online!" alt="Bouton Faites un don avec PayPal" />
-<img alt="" border="0" src="https://www.paypal.com/fr_FR/i/scr/pixel.gif" width="1" height="1" />
-</form>
-
-<br/>
-<br/>
+<a class="btn btn-primary mb-3" href="https://ko-fi.com/supradolph">Faire un don sur Ko-fi</a>
 > **Note** : SupraDolph est un développeur de plugins Jeedom non officiels.
