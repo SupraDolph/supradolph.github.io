@@ -1,5 +1,4 @@
 ---
-layout: compress
 
 # The list to be cached by PWA
 # Chirpy v2.2
@@ -15,11 +14,14 @@ const include = [
       '{{ tab.path | prepend: "/" | append: "/" | append: tab.url | append: "/" | relative_url }}',
     {% endif %}
   {% endfor %}
+  '{{ "/index_en_US/" | relative_url }}',
+  '{{ "/tabs/archives_en_US/" | relative_url }}',
+  '{{ "/assets/css/base.css" | relative_url }}',
   '{{ "/assets/css/home.css" | relative_url }}',
   '{{ "/assets/css/page.css" | relative_url }}',
   '{{ "/assets/css/archives.css" | relative_url }}',
-  '{{ "/assets/js/home.min.js" | relative_url }}',
-  '{{ "/assets/js/page.min.js" | relative_url }}',
+  '{{ "/assets/js/theme.js" | relative_url }}',
+  '{{ "/assets/js/site.js" | relative_url }}',
   '{{ "/assets/js/data/search.json" | relative_url }}',
   '{{ "/assets/img/supradolph-avatar.webp" | relative_url }}',
   '{{ "/assets/img/favicons/supradolph.svg" | relative_url }}',

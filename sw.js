@@ -1,5 +1,4 @@
 ---
-layout: compress
 
 # Chirpy v2.2
 # https://github.com/cotes2020/jekyll-theme-chirpy
@@ -9,7 +8,7 @@ layout: compress
 
 self.importScripts('{{ "/assets/js/data/cache-list.js" | relative_url }}');
 
-const cacheName = 'chirpy-{{ "now" | date: "%Y%m%d.%H%M" }}';
+const cacheName = 'chirpy-{{ "now" | date: "%Y%m%d.%H%M%S" }}';
 
 self.addEventListener('install', (event) => {
   event.waitUntil(caches.open(cacheName).then((cache) => cache.addAll(include)).then(() => self.skipWaiting()));

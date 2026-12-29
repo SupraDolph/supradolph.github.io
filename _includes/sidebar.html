@@ -6,47 +6,50 @@
   MIT License
 -->
 
+{% assign home_path = "/" %}
+{% if page.lang == "en_US" %}{% assign home_path = "/index_en_US/" %}{% endif %}
 <div id="nav-wrapper">
   <div id="profile-wrapper" class="d-flex flex-column">
     <div id="avatar" class="d-flex justify-content-center">
-      <a href="{{ site.baseurl }}/" alt="avatar">
+      <a href="{{ home_path | relative_url }}" aria-label="{{ site.title | escape }}">
         {% assign avatar_url = site.avatar %}
         {% capture start %}{{ site.avatar | slice: 0 }}{% endcapture %}
         {% if start == '/' %}
           {% assign avatar_url = avatar_url | prepend: site.baseurl %}
         {% endif %}
-        <img src="{{ avatar_url }}" alt="avatar" onerror="this.style.display='none'">
+        <img src="{{ avatar_url }}" alt="" width="320" height="320">
       </a>
     </div>
 
     <div class="profile-text mt-3">
       <div class="site-title">
-        <a href="{{ '/' | relative_url }}">{{- site.title -}}</a>
+        <a href="{{ home_path | relative_url }}">{{- site.title -}}</a>
       </div>
       <div class="site-subtitle font-italic">{{- site.tagline -}}</div>
     </div>
   </div>
 
   <ul class="nav flex-column">
-  {% assign page_urls = page.url | split: "/" %}
-
   {% for item in site.data.tabs %}
-    {% assign ref = site.baseurl | append: "/" %}
+    {% assign ref = home_path | relative_url %}
+    {% assign tab_url = item.url %}
 
     {% if item.path %}
-      {% assign ref = ref | append: item.path | append: "/" %}
+      {% assign ref = item.path | prepend: "/" | append: "/" | relative_url %}
       {% if item.url %}
-        {% assign ref = ref | append: item.url | append: "/" %}
+        {% if page.lang == 'en_US' and item.url == 'archives' %}{% assign tab_url = 'archives_en_US' %}{% endif %}
+        {% assign ref = ref | append: tab_url | append: "/" %}
       {% endif %}
     {% endif %}
 
-    <li class="nav-item d-flex justify-content-center
-      {% if item.url == page_urls.last
-        or item.name == page.tab_active
-        or item.name == "Home" and page.layout == "home" %}active{% endif %}">
-      <a href="{{ ref }}" class="nav-link d-flex justify-content-center align-items-center w-100">
-        <i class="fa-fw {{ item.icon }} ml-xl-3 mr-xl-3 unloaded"></i>
-        <span>{{ item.name | upcase }}</span>
+    {% assign active = false %}
+    {% if ref == page.url or item.name == page.tab_active %}
+      {% assign active = true %}
+    {% endif %}
+    <li class="nav-item d-flex justify-content-center{% if active %} active{% endif %}">
+      <a href="{{ ref }}" class="nav-link d-flex justify-content-center align-items-center w-100"{% if active %} aria-current="page"{% endif %}>
+        <i class="fa-fw {{ item.icon }} ml-xl-3 mr-xl-3 unloaded" aria-hidden="true"></i>
+        <span>{% if page.lang == "en_US" %}{{ item.name_en | default: item.name | upcase }}{% else %}{{ item.name | upcase }}{% endif %}</span>
       </a>
     </li> <!-- .nav-item -->
   {% endfor %}
@@ -65,14 +68,14 @@
   {% endif %}
 
   {% for entry in site.data.contact %}
+    {% assign contact_label = entry.label | default: entry.type %}
     {% capture url %}
       {%- if entry.type == 'github' -%}
         https://github.com/{{ site.github.username }}
       {%- elsif entry.type == 'twitter' -%}
         https://twitter.com/{{ site.twitter.username }}
       {%- elsif entry.type == 'email' -%}
-        {% assign email = site.social.email | split: '@' %}
-        javascript:window.open('mailto:' + ['{{ email[0] }}','{{ email[1] }}'].join('@'))
+        mailto:{{ site.social.email }}
       {%- elsif entry.type == 'rss' -%}
         {{ "/feed.xml" | relative_url }}
       {%- else -%}
@@ -81,8 +84,8 @@
     {% endcapture %}
 
     {% if url != '' %}
-    <a href="{{ url }}" {% unless entry.noblank %}target="_blank"{% endunless %}>
-      <i class="{{ entry.icon }}"></i>
+    <a href="{{ url | strip | escape }}" aria-label="{{ contact_label | escape }}" {% unless entry.noblank %}target="_blank" rel="noopener noreferrer"{% endunless %}>
+      <i class="{{ entry.icon }}" aria-hidden="true"></i>
     </a>
     {% endif %}
   {% endfor %}

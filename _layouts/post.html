@@ -47,33 +47,14 @@ layout: default
         </div>
         {% endif %}
 
-        <!-- page views -->
-        {% if site.google_analytics.pv.enabled %}
-        <div>
-          <span id="pv" class="pageviews"><i class="fas fa-spinner fa-spin fa-fw"></i></span>
-          views
-        </div>
-        {% endif %}
-
       </div> <!-- .post-meta -->
 
       <div class="post-content">
-
-        {%- capture img_placehodler -%}
-          data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7
-        {% endcapture%}
-
         {% if page.image %}
-          <img src="{{ img_placehodler }}" data-src="{{ page.image }}" class="post-preview-img">
+          <img src="{{ page.image | relative_url }}" class="post-preview-img" loading="lazy" decoding="async" alt="">
         {% endif %}
 
-        <!-- Using lozad. See: <https://github.com/ApoorvSaxena/lozad.js#usage> -->
-        {% if content contains '<img src=' %}
-          {% assign replacement = '<img src="' | append: img_placehodler | append: '" data-src=' %}
-          {{ content | replace: '<img src=', replacement }}
-        {% else %}
-          {{ content }}
-        {% endif %}
+        {{ content | replace: '<img src=', '<img loading="lazy" decoding="async" src=' }}
       </div>
 
       <div class="post-tail-wrapper text-muted">
@@ -133,17 +114,8 @@ layout: default
 
     {% include related-posts.html %}
 
-    <!-- FHU: Ne filtre pas la langue -->
-    <!-- {% include post-nav.html %} -->
-
-    {% if site.disqus.comments and page.comments %}
-      {% include disqus.html %}
-    {% endif %}
-
     </div> <!-- #post-extend-wrapper -->
 
   </div> <!-- .col-* -->
 
 </div> <!-- .row -->
-
-{% include lozad.html %}

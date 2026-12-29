@@ -1,4 +1,5 @@
 ---
+permalink: /tabs/tags/
 title: Tags
 type: tags
 # All the Tags of posts.

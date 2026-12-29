@@ -1,7 +1,9 @@
 ---
+permalink: /tabs/archives_en_US/
 title: Archives
 type: archives
 lang: en_US
+translation: /tabs/archives/
 # The Archives of posts.
 # v2.0
 

@@ -1,4 +1,5 @@
 ---
+permalink: /tabs/categories/
 title: Categories
 type: categories
 # All the Categories of posts

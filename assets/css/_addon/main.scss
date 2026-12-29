@@ -6,11 +6,11 @@
 * MIT Licensed
 */
 
-@import "_addon/fonts";
-@import "_addon/module";
-@import "_addon/variables";
-@import "_colors/light-typography";
-@import "_colors/dark-typography";
+@use "sass:math";
+@use "_addon/module" as *;
+@use "_addon/variables" as *;
+@use "_colors/light-typography" as *;
+@use "_colors/dark-typography" as *;
 
 @mixin set-visible($light-display, $dark-display) {
   [light-mode-invisible] {
@@ -131,8 +131,7 @@ $sidebar-display: "sidebar-display";
   }
   ul {
     height: $tab-height * $tab-count;
-    display: -webkit-box;
-    display: -ms-flexbox;
+    display: flex;
 
     >li:last-child {
       >a {
@@ -158,7 +157,7 @@ $sidebar-display: "sidebar-display";
 
     @for $i from 1 through $tab-count {
       $offset: $tab-count - $i;
-      $top: -$offset * $tab-height + $tab-cursor-height / 2;
+      $top: -$offset * $tab-height + math.div($tab-cursor-height, 2);
 
       @if $i < $tab-count {
         >li.active:nth-child(#{$i}),
@@ -185,7 +184,7 @@ $sidebar-display: "sidebar-display";
       margin-bottom: .5rem; // icons may have multi lines
     }
 
-    a:hover, #mode-toggle-wrapper > i:hover {
+    a:hover, #mode-toggle:hover {
       color: #fff;
     }
 
@@ -921,10 +920,6 @@ div.post-content .table-wrapper {
 
 .unloaded {
   display: none !important;
-}
-
-.visable {
-  visibility: visible !important;
 }
 
 .hidden {

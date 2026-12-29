@@ -7,6 +7,7 @@
 
 -
   name: "Accueil"
+  name_en: "Home"
   icon: "fas fa-home"
 # -
 #   name: Plugins
@@ -20,11 +21,13 @@
 #   url: tags
 -
   name: "Chronologie"
+  name_en: "Archives"
   path: tabs
   url: archives
   icon: "fas fa-archive"
 -
   name: "Don et à propos"
+  name_en: "Donate & About"
   icon: "fas fa-info"
   path: tabs
   url: about

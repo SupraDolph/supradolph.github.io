@@ -5,41 +5,10 @@ layout: page
 ---
 
 
-{% assign pinned = site.posts | where_exp: "item", "item.pin == true" | where:"lang", page.lang %}
-{% assign default = site.posts | where_exp: "item", "item.pin != true" | where:"lang", page.lang %}
-{% assign posts = "" | split: "" %}
-
-<!-- Get pinned posts -->
-
-{% assign offset = paginator.page | minus: 1 | times: paginator.per_page %}
-{% assign pinned_num = pinned.size | minus: offset %}
-
-{% if pinned_num > 0 %}
-  {% for i in (offset..pinned.size) limit: pinned_num %}
-    {% assign posts = posts | push: pinned[i] %}
-  {% endfor %}
-{% else %}
-  {% assign pinned_num = 0 %}
-{% endif %}
-
-
-<!-- Get default posts -->
-
-{% assign default_beg = offset | minus: pinned.size %}
-
-{% if default_beg < 0 %}
-  {% assign default_beg = 0 %}
-{% endif %}
-
-{% assign default_num = paginator.posts | size | minus: pinned_num  %}
-{% assign default_end = default_beg | plus: default_num | minus: 1 %}
-
-{% if default_num > 0 %}
-  {% for i in (default_beg..default_end) %}
-    {% assign posts = posts | push: default[i] %}
-  {% endfor %}
-{% endif %}
-
+{% assign localized_posts = site.posts | where: "lang", page.lang %}
+{% assign pinned_posts = localized_posts | where: "pin", true %}
+{% assign other_posts = localized_posts | where_exp: "post", "post.pin != true" %}
+{% assign posts = pinned_posts | concat: other_posts %}
 
 <div id="post-list">
 
@@ -65,20 +34,9 @@ layout: page
       <i class="far fa-clock fa-fw"></i>
       {% include timeago.html date=post.date tooltip=true %}
 
-      <!-- page views -->
-      {% if site.google_analytics.pv.enabled %}
-      <i class="far fa-eye fa-fw"></i>
-      <span id="pv_{{-post.title-}}" class="pageviews">
-        <i class="fas fa-spinner fa-spin fa-fw"></i>
-      </span>
-      {% endif %}
     </div>
   </div> <!-- .post-review -->
 
 {% endfor %}
 
 </div> <!-- #post-list -->
-
-{% if paginator.total_pages > 0 %}
-  {% include post-paginator.html %}
-{% endif %}

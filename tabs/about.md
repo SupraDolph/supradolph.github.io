@@ -1,4 +1,5 @@
 ---
+permalink: /tabs/about/
 title: Don et à propos
 lang: fr_FR
 redirect_from:
