@@ -4,6 +4,7 @@ title: Don et à propos
 lang: fr_FR
 redirect_from:
   - tabs/about_en_US
+  - /tabs/about_en_US/
 # The About page
 # v2.0
 

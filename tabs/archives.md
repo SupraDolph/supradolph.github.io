@@ -6,6 +6,7 @@ lang: fr_FR
 translation: /tabs/archives_en_US/
 redirect_from:
   - /tabs/archives_fr_FR
+  - /tabs/archives_fr_FR/
 # The Archives of posts.
 # v2.0
 

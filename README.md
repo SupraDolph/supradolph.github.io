@@ -17,6 +17,6 @@ python3 -m http.server 4197 --bind 127.0.0.1 --directory _site
 
 Ouvrir <http://127.0.0.1:4197/>. Avec l’artefact GitHub téléchargé, servir le dossier décompressé directement sur le même port.
 
-## Publication après validation
+## Publication
 
-Cette branche utilise Jekyll 4 et Dart Sass. Avant de mettre en ligne cette version, configurer GitHub Pages pour publier le résultat d’un workflow GitHub Actions qui compile avec la version de Ruby et le verrou Bundler du dépôt. Le déploiement actuel par branche utilise la pile Jekyll historique de GitHub Pages. Laisser cette configuration active tant que la prévisualisation n’a pas été validée.
+GitHub Pages utilise le workflow `Publier sur GitHub Pages` à chaque mise à jour de la branche `gh-pages`. Le workflow installe les versions verrouillées dans `Gemfile.lock`, vérifie les avis de sécurité et contrôle les pages générées avant de déployer le résultat de Jekyll 4. La branche de prévisualisation conserve son propre workflow sans déploiement.

@@ -32,7 +32,7 @@ REQUIRED_DIRECTIVES = {"style-src 'self'", "script-src 'self'", "font-src 'self'
 
 def public_file(path):
     item = ROOT / unquote(path).lstrip("/")
-    if item.is_dir():
+    if path.endswith("/") or item.is_dir():
         return item / "index.html"
     if not item.is_file() and not item.suffix:
         return item.with_suffix(".html")
@@ -119,8 +119,9 @@ for route, language in PAGE_LANGUAGES.items():
 
 redirects = json.loads((ROOT / "redirects.json").read_text(encoding="utf-8"))
 for old, expected in REDIRECTS.items():
-    if urlsplit(redirects.get(old, "")).path != expected or not public_file(old).is_file():
-        errors.append(f"{old}: redirection attendue vers {expected}")
+    for alias in (old, old + "/"):
+        if urlsplit(redirects.get(alias, "")).path != expected or not public_file(alias).is_file():
+            errors.append(f"{alias}: redirection attendue vers {expected}")
 
 for css in (ROOT / "assets/css").glob("*.css"):
     for url in re.findall(r'url\(\s*["\']?([^)"\']+)', css.read_text(encoding="utf-8")):
@@ -137,4 +138,4 @@ if {item["url"] for item in index if item["text"]} != expected_entries:
 
 if errors:
     sys.exit("\n".join(sorted(set(errors))))
-print(f"{len(PAGE_LANGUAGES)} pages, {len(REDIRECTS)} redirections et {len(index)} entrées de recherche vérifiées.")
+print(f"{len(PAGE_LANGUAGES)} pages, {2 * len(REDIRECTS)} redirections et {len(index)} entrées de recherche vérifiées.")
